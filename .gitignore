@@ -1,0 +1,20 @@
+*.iml
+.gradle
+/local.properties
+# IDE settings are machine-specific; only the shared code style is versioned
+/.idea/*
+!/.idea/codeStyles/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Firebase config — contains API keys, do not commit. Use google-services.json.example as template.
+google-services.json
+**/google-services.json
+
+# Signing / secrets
+*.keystore
+*.jks

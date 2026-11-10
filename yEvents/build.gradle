@@ -1,0 +1,74 @@
+buildscript {
+    ext.libraryVersion = "1.2.0"
+}
+
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'maven-publish'
+}
+
+android {
+    namespace "it.intesys.yevents"
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 21
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    testOptions {
+        targetSdk 36
+    }
+    lint {
+        targetSdk 36
+    }
+    publishing {
+        singleVariant("release")
+    }
+}
+
+dependencies {
+
+    // Embedded HTTP event sender (replaces the former private yNetwork library).
+    // Retrofit 2.11 is the latest 2.x built with Kotlin 1.9. It still pulls
+    // OkHttp 3.14.9 and an old Gson; the direct dependencies below win
+    // Gradle's conflict resolution and replace them.
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.1'
+    implementation 'com.google.code.gson:gson:2.15.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            maven(MavenPublication) {
+                from components.release
+
+                groupId = "it.intesys.mobile.open.android.yevents"
+                artifactId = "yEvents"
+                version = libraryVersion
+            }
+        }
+    }
+}
