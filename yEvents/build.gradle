@@ -49,10 +49,11 @@ dependencies {
     // Retrofit 2.11 is the latest 2.x built with Kotlin 1.9. It still pulls
     // OkHttp 3.14.9 and an old Gson; the direct dependencies below win
     // Gradle's conflict resolution and replace them.
+    // Keep Gson below 2.15: from 2.15.0 it requires API 24 (minSdk here is 21).
     implementation 'com.squareup.retrofit2:retrofit:2.11.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.1'
-    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'com.google.code.gson:gson:2.14.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
